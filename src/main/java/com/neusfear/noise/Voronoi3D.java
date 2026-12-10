@@ -131,10 +131,11 @@ public class Voronoi3D {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
                 for (int dz = -1; dz <= 1; dz++) {
-                    double[] o = randomOffset(bx + dx, by + dy, bz + dz);
-                    sites[i++] = bx + dx + o[0];
-                    sites[i++] = by + dy + o[1];
-                    sites[i++] = bz + dz + o[2];
+                    // same values as randomOffset, written straight into sites to avoid a double[3] per site (this runs per terrain column)
+                    int seed = hash3D(bx + dx, by + dy, bz + dz);
+                    sites[i++] = bx + dx + rng(seed);
+                    sites[i++] = by + dy + rng(seed ^ 0x68bc21d4);
+                    sites[i++] = bz + dz + rng(seed ^ 0xd4e12c77);
                 }
             }
         }
