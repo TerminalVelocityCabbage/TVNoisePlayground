@@ -122,6 +122,25 @@ public class Voronoi3D {
         return nearestId;
     }
 
+    // The 27 sites in the grid cells around a point, flattened as {x0, y0, z0, x1, y1, z1, ...}; the nearest site is always among them.
+    // Uses only locals, so it is safe to call from several threads
+    public static double[] sitesAround(double x, double y, double z) {
+        int bx = (int) Math.floor(x), by = (int) Math.floor(y), bz = (int) Math.floor(z);
+        double[] sites = new double[27 * 3];
+        int i = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    double[] o = randomOffset(bx + dx, by + dy, bz + dz);
+                    sites[i++] = bx + dx + o[0];
+                    sites[i++] = by + dy + o[1];
+                    sites[i++] = bz + dz + o[2];
+                }
+            }
+        }
+        return sites;
+    }
+
     public static double distanceToNearestNeighbor(double x, double y, double z) {
         cx = (int)Math.floor(x);
         cy = (int)Math.floor(y);
