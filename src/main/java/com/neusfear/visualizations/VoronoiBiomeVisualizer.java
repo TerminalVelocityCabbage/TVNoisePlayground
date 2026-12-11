@@ -46,12 +46,12 @@ public class VoronoiBiomeVisualizer extends NoiseVisualizer2D {
                 }
 
                 if (visType != 0 && visType != 1) {
-                    distances[x1][y1] = Voronoi3D.distanceToNearestNeighbor(xd, yd, zd);
+                    distances[x1][y1] = Voronoi3D.distanceToNearestNeighbor(0, xd, yd, zd);
                 }
                 if (visType != 1) {
-                    ids[x1][y1] = Voronoi3D.getId(xd, yd, zd);
+                    ids[x1][y1] = Voronoi3D.getId(0, xd, yd, zd);
                 }
-                neighbours[x1][y1] = Voronoi3D.getNearestNeighborID(xd, yd, zd);
+                neighbours[x1][y1] = Voronoi3D.getNearestNeighborID(0, xd, yd, zd);
             }
         }
 

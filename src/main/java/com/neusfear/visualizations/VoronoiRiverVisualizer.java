@@ -44,7 +44,7 @@ public class VoronoiRiverVisualizer extends NoiseVisualizer2D {
                     yd = (y1 + yOffset) * SCALE;
                 }
 
-                distances[x1][y1] = Voronoi2D.distanceToNearestNeighbor(xd, yd);
+                distances[x1][y1] = Voronoi2D.distanceToNearestNeighbor(0, xd, yd);
                 weights[x1][y1] = OpenSimplex2S.noise2(iteration, (x1 + xOffset) / WEIGHT_SCALE, (y1 + yOffset) / WEIGHT_SCALE) / 2f + 0.5f;
             }
         }
